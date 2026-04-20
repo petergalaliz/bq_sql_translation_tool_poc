@@ -1,0 +1,9 @@
+# Generated seed data files (reproducible from generate.py)
+dummy_data/seed_*.sql
+
+# Validation logs (run artifacts)
+validation/*.log
+
+# Python bytecode
+__pycache__/
+*.pyc

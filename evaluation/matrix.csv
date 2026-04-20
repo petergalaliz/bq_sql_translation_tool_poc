@@ -1,0 +1,7 @@
+view,lines_raw,lines_active,complexity_score,translator_result,translator_time_sec,translator_warnings,bq_dry_run_pass,bq_select_pass,fixes_applied,fix_time_min,fix_categories,verdict_75pct,notes
+01_dim_stockmovetime,1,1,2,,,,,,,,,,
+02_dim_country,8,8,4,,,,,,,,,,
+03_dim_address,89,89,18,,,,,,,,,,
+04_dim_aussendienst_ass,22,3,2,,,,,,,,,,
+05_dim_vat,36,7,0,,,,,,,,,,
+06_dim_businesstype,64,64,92,,,,,,,,,,

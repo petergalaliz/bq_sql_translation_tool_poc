@@ -1,0 +1,93 @@
+-- Source view: [trans].[Dim_Address]
+-- Extracted from trans-Views.sql (BisonProcessDWH_PFS)
+-- Dialect: T-SQL (SQL Server)
+
+CREATE VIEW [trans].[Dim_Address]  AS Select 
+     ADR#
+     , MDT# ADRMDT#
+     , CTR#
+     , ADRNUMBER
+     , ADRIDENTIFICATION
+     , PER# as ADRPER#
+     , ADR_PERTITLE as PERTITLE
+     , ADR_PERNUMBER as PERNUMBER
+     , ADR_PERIDENTIFICATION as PERIDENTIFICATION
+     , ADR_PERNAME as PERNAME
+     , ADR_PERFIRSTNAME as PERFIRSTNAME
+     , NULL as PERMEMBERNUMBER --%KM20190731 nicht in Verwendung
+     , NULL as PERMEMBERTYPE --%KM20190731 nicht in Verwendung
+     , NULL as PERMEMBERTYPEDESC_GEN --%KM20190731 nicht in Verwendung
+     , NULL as PERMEMBERTYPEDESC_CCKEY --%KM20190731 nicht in Verwendung
+     , NULL as PERCOMMENT --%KM20190731 nicht in Verwendung
+     , NULL as ADRINFOTEXT1_GEN --%KM20190731   (Select OBJTXTTEXT from BPA.OBJOBJTXT where PER# = OBJTXTOBJ# and OBJTXTLINENUMBER = 1 and OBJTXTLCL# = (SELECT [LCL#] FROM BPA.[BASLCL] where [LCLLOCALE]='DE')) as ADRINFOTEXT1_GEN, 
+     , NULL as ADRINFOTEXT2_GEN --%KM20190731   (Select OBJTXTTEXT from BPA.OBJOBJTXT where PER# = OBJTXTOBJ# and OBJTXTLINENUMBER = 2 and OBJTXTLCL# = (SELECT [LCL#] FROM BPA.[BASLCL] where [LCLLOCALE]='DE')) as ADRINFOTEXT2_GEN, 
+     , NULL as ADRINFOTEXT3_GEN --%KM20190731   (Select OBJTXTTEXT from BPA.OBJOBJTXT where PER# = OBJTXTOBJ# and OBJTXTLINENUMBER = 3 and OBJTXTLCL# = (SELECT [LCL#] FROM BPA.[BASLCL] where [LCLLOCALE]='DE')) as ADRINFOTEXT3_GEN, 
+     , NULL as ADRINFOTEXT4_GEN --%KM20190731   (Select OBJTXTTEXT from BPA.OBJOBJTXT where PER# = OBJTXTOBJ# and OBJTXTLINENUMBER = 4 and OBJTXTLCL# = (SELECT [LCL#] FROM BPA.[BASLCL] where [LCLLOCALE]='DE')) as ADRINFOTEXT4_GEN, 
+     , NULL as ADRINFOTEXT5_GEN --%KM20190731   (Select OBJTXTTEXT from BPA.OBJOBJTXT where PER# = OBJTXTOBJ# and OBJTXTLINENUMBER = 5 and OBJTXTLCL# = (SELECT [LCL#] FROM BPA.[BASLCL] where [LCLLOCALE]='DE')) as ADRINFOTEXT5_GEN, 
+     , ADRLOC#
+     , ADR_ADRLOCLOCNUMBER as ADRLOCLOCNUMBER
+     , ADR_ADRLOCIDENTIFICATION as ADRLOCIDENTIFICATION
+     , ADR_ADRLOCLINE1 as ADRLOCLINE1
+     , ADR_ADRLOCLINE2 as ADRLOCLINE2
+     , ADR_ADRLOCLINE3 as ADRLOCLINE3
+     , ADR_ADRLOCSTREET as ADRLOCSTREET
+     , ADR_ADRLOCZIPCODE as ADRLOCZIPCODE
+     , ADR_ADRLOCCITY as ADRLOCCITY
+     , ADR_ADRLOCPOSTOFFICEBOX as ADRLOCPOSTOFFICEBOX --BI-370
+     , ADR_PERADDNAME as PERADDNAME --BI-467
+     , ADR_ADRLOCBUILDING as ADRLOCBUILDING --BI-467
+     , ADR_CTROBJTRANSLATION_DE as ADRLOCCOUNTRY_GEN
+     , ADR_CTRISOCODE as ADRLOCCCOUNTRYISO_GEN
+     , case when ADR_LCLLOCALE = 'DE' then 'DE' else 'FR' end Person_LocaleID --GEA --Fix fremdsprache auf FR da ansonsten mehr als zwei Sprachen
+     , cast(null as varchar(50)) as Adr_FaxBusiness --20190604 GEA
+     , cast(null as varchar(50)) as Adr_TelBusiness
+     , cast(null as varchar(50)) as Adr_EmailBusiness
+     , cast(null as varchar(50)) as Adr_TelMobil
+  from  BPA.VBI_D_ADDRESS
+--Select 
+--     a.ADR#,
+--     a.ADRMDT#,
+--     c.CTR#,
+--     a.ADRNUMBER,
+--     a.ADRIDENTIFICATION,
+--     a.ADRPER#,
+--     p.PERTITLE,
+--     p.PERNUMBER,
+--     p.PERIDENTIFICATION,
+--     p.PERNAME,
+--     p.PERFIRSTNAME,
+--     p.PERMEMBERNUMBER,
+--  p.PERMEMBERTYPE,
+--  (Select CapCod_Desc from BPA.CODCAPTION cc
+--     where  cc.CapCod_Table = 'ADR$PER' and cc.CapCod_Field = 'PERMEMBERTYPE' and ltrim(rtrim(cc.CapCod_Value)) = p.PERMEMBERTYPE
+--     and ltrim(rtrim(cc.CapCod_Lng))  = (Select LCLLOCALE from BPA.BASLCL where LCL# = (SELECT [LCL#] FROM BPA.[BASLCL] where [LCLLOCALE]='DE'))) AS PERMEMBERTYPEDESC_GEN,
+--    'PERMEMBERTYPE'+'-'+p.PERMEMBERTYPE as PERMEMBERTYPEDESC_CCKEY,
+--     p.PERCOMMENT,
+--     (Select OBJTXTTEXT from BPA.OBJOBJTXT where PER# = OBJTXTOBJ# and OBJTXTLINENUMBER = 1 and OBJTXTLCL# = (SELECT [LCL#] FROM BPA.[BASLCL] where [LCLLOCALE]='DE')) as ADRINFOTEXT1_GEN, 
+--     (Select OBJTXTTEXT from BPA.OBJOBJTXT where PER# = OBJTXTOBJ# and OBJTXTLINENUMBER = 2 and OBJTXTLCL# = (SELECT [LCL#] FROM BPA.[BASLCL] where [LCLLOCALE]='DE')) as ADRINFOTEXT2_GEN, 
+--     (Select OBJTXTTEXT from BPA.OBJOBJTXT where PER# = OBJTXTOBJ# and OBJTXTLINENUMBER = 3 and OBJTXTLCL# = (SELECT [LCL#] FROM BPA.[BASLCL] where [LCLLOCALE]='DE')) as ADRINFOTEXT3_GEN, 
+--     (Select OBJTXTTEXT from BPA.OBJOBJTXT where PER# = OBJTXTOBJ# and OBJTXTLINENUMBER = 4 and OBJTXTLCL# = (SELECT [LCL#] FROM BPA.[BASLCL] where [LCLLOCALE]='DE')) as ADRINFOTEXT4_GEN, 
+--     (Select OBJTXTTEXT from BPA.OBJOBJTXT where PER# = OBJTXTOBJ# and OBJTXTLINENUMBER = 5 and OBJTXTLCL# = (SELECT [LCL#] FROM BPA.[BASLCL] where [LCLLOCALE]='DE')) as ADRINFOTEXT5_GEN, 
+--     al.ADRLOC#,
+--     al.ADRLOCLOCNUMBER,
+--     al.ADRLOCIDENTIFICATION,
+--     al.ADRLOCLINE1,
+--     al.ADRLOCLINE2,
+--     al.ADRLOCLINE3,
+--     al.ADRLOCSTREET,
+--     al.ADRLOCZIPCODE,
+--     al.ADRLOCCITY,
+--     al.ADRLOCPOSTOFFICEBOX, --BI-370
+--     p.PERADDNAME, --BI-467
+--     al.ADRLOCBUILDING, --BI-467
+--     o.OBJTRLIDENT as ADRLOCCOUNTRY_GEN,
+--     c.CTRISOCODE as ADRLOCCCOUNTRYISO_GEN,
+--     Case when PERLCL_Key='bai7' then 'DE' else 'FR'    end as Person_LocaleID, --GEA
+--     cast(null as varchar(50)) as Adr_FaxBusiness, --20190604 GEA
+--     cast(null as varchar(50)) as Adr_TelBusiness,
+--     cast(null as varchar(50)) as Adr_EmailBusiness
+--  from  BPA.ADRADR a
+--  inner join BPA.ADRADRLOC al on a.ADRADRLOC# = al.ADRLOC#
+--  inner join BPA.ADRPER p on a.ADRPER#  = p.PER#
+--  left join BPA.OBJOBJTRL o on al.ADRLOCCTR# = OBJTRLOBJ# and OBJTRLLCL# = (SELECT [LCL#] FROM BPA.[BASLCL] where [LCLLOCALE]='DE')
+--  left join BPA.CODCTR c on al.ADRLOCCTR# = CTR#
